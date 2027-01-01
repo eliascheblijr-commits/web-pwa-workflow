@@ -1,6 +1,6 @@
 ---
 name: web-pwa-workflow
-description: Use when starting, scoping, architecting, designing, building, or testing a new website, web app, landing page, dashboard, or installable PWA (service worker, manifest, offline) from idea to deployment, or when the user asks to follow their AI-directed web production workflow.
+description: Use when starting, scoping, architecting, designing, building, or testing a new website, web app, landing page, dashboard, or installable PWA (service worker, manifest, offline) from idea to deployment, when adding features to, fixing, auditing, or migrating an existing website or PWA, or when the user asks to follow their AI-directed web production workflow.
 ---
 
 # AI-Directed Website & PWA Production Workflow
@@ -18,6 +18,33 @@ The user is **Product Director & QA Tester**: owns what/why, gate approvals, and
 | **PWA** | Installable, offline-capable | Adds manifest, service worker, offline data, install flow; needs HTTPS. |
 
 Default stack (agent's call; state it in the spec and let the user override): TypeScript + Vite frontend (React, or plain HTML/CSS/JS for static sites), self-hosted Go `linux/arm64` backend (`GOOS=linux GOARCH=arm64 CGO_ENABLED=0`) on the Ubuntu ARM64 Oracle VM behind Caddy (automatic HTTPS), SQLite (WAL) for storage. Use a different stack only if the spec requires it.
+
+## Step 0b: Project Mode (decide first)
+
+Ask or infer which mode applies, and say which you chose:
+
+| Mode | Path |
+| :--- | :--- |
+| **New project** | Stages 1 to 5 below, in order. |
+| **New feature on existing project** | Discovery, then a small spec (Stage 1, short), a short plan (Stage 2), design only if UI changes (Stage 3), Build, Test & Ship. |
+| **Bug fix or audit** | Discovery, baseline, then `superpowers:systematic-debugging` (reproduce, root cause, regression test, fix), Test & Ship. |
+| **Redesign, migration, or add PWA to an existing site** | Discovery, baseline, a migration plan with rollback (Stage 2), Build in small verified steps, Test & Ship. |
+
+### Discovery (required for every existing project)
+
+Before changing anything, read the repo and write a short **current-state doc** (`docs/current-state.md`): framework and versions, routes/pages, components and styling approach, state and data flow, API and backend, auth, build and deploy setup (Caddy config, CI), tests and how to run them, and known problems. Use the `research` subagent for large repos. For a live site, also run `chrome-devtools` to capture current Lighthouse scores, console errors, and Core Web Vitals. **Gate:** user approves the current-state doc.
+
+### Rules for existing projects
+
+1. **Keep the existing stack and conventions** unless the user approves a change. Do not substitute the default stack above.
+2. **Baseline first:** run the existing build and tests, and record current Lighthouse, accessibility, and Web Vitals results, so new regressions are distinguishable from old ones. Compare before and after; do not claim improvement without a fresh run.
+3. **Tests before changes to legacy code:** add characterization tests (and a browser E2E for the key flows) around what you will touch, then change it (`superpowers:test-driven-development`).
+4. **Small, reviewable changes** in a git worktree (`superpowers:using-git-worktrees`), with `superpowers:requesting-code-review` per task.
+5. **Do not rewrite working code** outside the request. Note unrelated problems in the PR description instead of fixing them.
+6. **Adding a PWA layer to an existing site:** confirm HTTPS and current caching headers first, introduce the service worker with a conservative strategy, and test update and rollback (including how to unregister a faulty service worker) before deploying.
+7. **Protect production:** back up data and the current deployed build before deploying, and keep a one-command rollback.
+
+---
 
 ## Pipeline (5 Ordered Stages)
 
