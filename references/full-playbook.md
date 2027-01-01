@@ -67,3 +67,10 @@ example.com {
 3. Stage 3: mockups of Today, History, Settings, install prompt, and offline banner; approved.
 4. Stage 4: TDD build of the data layer, UI, then manifest and service worker.
 5. Stage 5: browser subagent runs flows at 390px and 1280px; Lighthouse and installability pass; airplane-mode test passes; deployed via Caddy; user installs it on the Pixel 8 and approves; release tagged with `gh`.
+
+## 6. Existing Project Starter Prompts
+
+- **Discovery:** *"This is an existing site. Follow web-pwa-workflow Step 0b: run Discovery, write docs/current-state.md, and capture baseline Lighthouse and Web Vitals. Change nothing yet."*
+- **Feature:** *"Add [feature] to this existing site. Keep the current stack; short spec, plan, E2E and characterization tests first, then build."*
+- **Add PWA:** *"Add PWA support to this existing site: conservative caching, update prompt, tested unregister/rollback path, then deploy with a backup."*
+- **Audit:** *"Audit this live site: performance, accessibility, SEO, security headers. Report findings before fixing."*
